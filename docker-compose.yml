@@ -1,0 +1,16 @@
+version: "3.9"
+services:
+  calibre-web:
+    image: lscr.io/linuxserver/calibre-web:latest
+    container_name: calibre-web
+    environment:
+      - PUID=1000                 # uid van stefan
+      - PGID=1000                 # gid van stefan
+      - TZ=Europe/Amsterdam
+    volumes:
+      - /mnt/synology/Cal:/books     # je bibliotheek vanaf Synology
+      - /home/stefan/mijn_calibre:/config      # configuratie wordt lokaal bewaard
+    ports:
+      - 8083:8083
+    restart: unless-stopped
+

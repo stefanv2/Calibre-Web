@@ -1,0 +1,10 @@
+# Calibre-Web lokale data
+/config/
+*.db
+*.key
+*.log
+
+# Synology mount
+/books/
+mnt/
+
